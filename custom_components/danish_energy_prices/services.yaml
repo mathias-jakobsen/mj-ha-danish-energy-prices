@@ -1,0 +1,31 @@
+get_cheapest_window:
+  name: Get cheapest window
+  description: Finds the cheapest contiguous upcoming electricity price window for a requested duration.
+  fields:
+    duration_hours:
+      name: Duration
+      description: Required contiguous duration in hours (e.g. 2.0 or 3.5).
+      required: true
+      example: 2.0
+      default: 2.0
+      selector:
+        number:
+          min: 0.25
+          max: 24.0
+          step: 0.25
+          unit_of_measurement: h
+          mode: box
+    not_after:
+      name: Finish before
+      description: Optional ISO datetime deadline by which the window must finish.
+      required: false
+      example: "2026-12-14T07:00:00+01:00"
+      selector:
+        text: {}
+    config_entry_id:
+      name: Integration entry
+      description: Optional config entry ID if multiple Danish Energy Prices entries exist.
+      required: false
+      selector:
+        config_entry:
+          integration: danish_energy_prices

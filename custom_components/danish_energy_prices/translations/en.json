@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Danish Energy Prices",
+        "description": "Configure Danish spot prices and DataHub tariffs from Energinet Energi Data Service.",
+        "data": {
+          "name": "Display name",
+          "price_area": "Price area",
+          "charge_owner": "Grid operator (netselskab)",
+          "include_tariffs": "Include grid operator hourly tariffs",
+          "include_system_tariffs": "Include Energinet tariffs and electricity tax",
+          "include_vat": "Include 25% Danish VAT",
+          "supplier_surcharge": "Supplier surcharge (ex VAT)",
+          "resolution_minutes": "Price resolution",
+          "cheapest_window_hours": "Cheapest window duration"
+        },
+        "data_description": {
+          "supplier_surcharge": "Optional fixed markup in DKK/kWh added by your electricity supplier before VAT.",
+          "cheapest_window_hours": "Contiguous duration used for the cheapest window sensor and binary sensor."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Danish Energy Prices",
+        "description": "Update name, price area, or grid operator without recreating entities.",
+        "data": {
+          "name": "Display name",
+          "price_area": "Price area",
+          "charge_owner": "Grid operator (netselskab)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Energinet Energi Data Service. Check network access and try again."
+    },
+    "abort": {
+      "already_configured": "This price area and grid operator combination is already configured.",
+      "reconfigure_successful": "Danish Energy Prices reconfigured successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Danish Energy Prices options",
+        "data": {
+          "include_tariffs": "Include grid operator hourly tariffs",
+          "include_system_tariffs": "Include Energinet tariffs and electricity tax",
+          "include_vat": "Include 25% Danish VAT",
+          "supplier_surcharge": "Supplier surcharge (ex VAT)",
+          "resolution_minutes": "Price resolution",
+          "cheapest_window_hours": "Cheapest window duration",
+          "low_ratio": "Relative low price ratio",
+          "high_ratio": "Relative high price ratio",
+          "decimals": "Price decimal places"
+        }
+      }
+    },
+    "error": {
+      "invalid_ratios": "Low price ratio must be lower than high price ratio."
+    }
+  },
+  "exceptions": {
+    "api_connection_error": {
+      "message": "Failed to fetch data from Energinet Energi Data Service: {error}"
+    },
+    "config_entry_not_found": {
+      "message": "Danish Energy Prices entry {entry_id} was not found or is not loaded."
+    },
+    "no_loaded_entry": {
+      "message": "No loaded Danish Energy Prices entry is available."
+    },
+    "invalid_not_after": {
+      "message": "Invalid deadline datetime format: {value}"
+    }
+  },
+  "selector": {
+    "price_area": {
+      "options": {
+        "DK1": "DK1 (West of the Great Belt)",
+        "DK2": "DK2 (East of the Great Belt)"
+      }
+    },
+    "charge_owner": {
+      "options": {
+        "none": "None (spot price only)"
+      }
+    },
+    "resolution_minutes": {
+      "options": {
+        "15": "15 minutes (native day-ahead)",
+        "60": "60 minutes (hourly average)"
+      }
+    }
+  },
+  "services": {
+    "get_cheapest_window": {
+      "name": "Get cheapest window",
+      "description": "Finds the cheapest contiguous upcoming electricity price window for a requested duration.",
+      "fields": {
+        "duration_hours": {
+          "name": "Duration",
+          "description": "Required contiguous duration in hours."
+        },
+        "not_after": {
+          "name": "Finish before",
+          "description": "Optional ISO datetime deadline by which the window must finish."
+        },
+        "config_entry_id": {
+          "name": "Integration entry",
+          "description": "Optional config entry ID if multiple Danish Energy Prices entries exist."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "low_threshold": {
+        "name": "Low price threshold"
+      },
+      "medium_threshold": {
+        "name": "Medium price threshold"
+      },
+      "high_threshold": {
+        "name": "High price threshold"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Current price"
+      },
+      "price_level": {
+        "name": "Price level",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "extreme": "Extreme"
+        }
+      },
+      "today_lowest": {
+        "name": "Today lowest"
+      },
+      "today_highest": {
+        "name": "Today highest"
+      },
+      "remaining_today_lowest": {
+        "name": "Remaining today lowest"
+      },
+      "tomorrow_lowest": {
+        "name": "Tomorrow lowest"
+      },
+      "tomorrow_highest": {
+        "name": "Tomorrow highest"
+      },
+      "cheapest_window": {
+        "name": "Cheapest window"
+      }
+    },
+    "binary_sensor": {
+      "in_cheapest_window": {
+        "name": "In cheapest window"
+      }
+    }
+  }
+}

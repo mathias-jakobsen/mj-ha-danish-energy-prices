@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opsæt Danish Energy Prices",
+        "description": "Konfigurér danske spotpriser og DataHub-tariffer fra Energinet Energi Data Service.",
+        "data": {
+          "name": "Visningsnavn",
+          "price_area": "Prisområde",
+          "charge_owner": "Netselskab",
+          "include_tariffs": "Inkludér netselskabets timetariffer",
+          "include_system_tariffs": "Inkludér Energinet-tariffer og elafgift",
+          "include_vat": "Inkludér 25 % dansk moms",
+          "supplier_surcharge": "Elselskabstillæg (ekskl. moms)",
+          "resolution_minutes": "Prisopløsning",
+          "cheapest_window_hours": "Varighed for billigste vindue"
+        },
+        "data_description": {
+          "supplier_surcharge": "Valgfrit fast tillæg i DKK/kWh fra dit elselskab før moms.",
+          "cheapest_window_hours": "Sammenhængende varighed brugt til sensorerne for billigste vindue."
+        }
+      },
+      "reconfigure": {
+        "title": "Genkonfigurér Danish Energy Prices",
+        "description": "Opdatér navn, prisområde eller netselskab uden at genskabe entiteter.",
+        "data": {
+          "name": "Visningsnavn",
+          "price_area": "Prisområde",
+          "charge_owner": "Netselskab"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke forbinde til Energinet Energi Data Service. Tjek netværksforbindelsen og prøv igen."
+    },
+    "abort": {
+      "already_configured": "Denne kombination af prisområde og netselskab er allerede oprettet.",
+      "reconfigure_successful": "Danish Energy Prices blev genkonfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Danish Energy Prices",
+        "data": {
+          "include_tariffs": "Inkludér netselskabets timetariffer",
+          "include_system_tariffs": "Inkludér Energinet-tariffer og elafgift",
+          "include_vat": "Inkludér 25 % dansk moms",
+          "supplier_surcharge": "Elselskabstillæg (ekskl. moms)",
+          "resolution_minutes": "Prisopløsning",
+          "cheapest_window_hours": "Varighed for billigste vindue",
+          "low_ratio": "Relativ tærskel for lav pris",
+          "high_ratio": "Relativ tærskel for høj pris",
+          "decimals": "Antal decimaler"
+        }
+      }
+    },
+    "error": {
+      "invalid_ratios": "Relativ lav tærskel skal være mindre end relativ høj tærskel."
+    }
+  },
+  "exceptions": {
+    "api_connection_error": {
+      "message": "Kunne ikke hente data fra Energinet Energi Data Service: {error}"
+    },
+    "config_entry_not_found": {
+      "message": "Danish Energy Prices-instansen {entry_id} blev ikke fundet eller er ikke indlæst."
+    },
+    "no_loaded_entry": {
+      "message": "Ingen indlæst Danish Energy Prices-instans er tilgængelig."
+    },
+    "invalid_not_after": {
+      "message": "Ugyldigt dato-/tidsformat for deadline: {value}"
+    }
+  },
+  "selector": {
+    "price_area": {
+      "options": {
+        "DK1": "DK1 (Vest for Storebælt)",
+        "DK2": "DK2 (Øst for Storebælt)"
+      }
+    },
+    "charge_owner": {
+      "options": {
+        "none": "Ingen (kun spotpris)"
+      }
+    },
+    "resolution_minutes": {
+      "options": {
+        "15": "15 minutter (standard day-ahead)",
+        "60": "60 minutter (timegennemsnit)"
+      }
+    }
+  },
+  "services": {
+    "get_cheapest_window": {
+      "name": "Find billigste vindue",
+      "description": "Finder det billigste sammenhængende kommende elprisvindue for en ønsket varighed.",
+      "fields": {
+        "duration_hours": {
+          "name": "Varighed",
+          "description": "Ønsket sammenhængende varighed i timer."
+        },
+        "not_after": {
+          "name": "Færdig senest",
+          "description": "Valgfri ISO-dato/tid som deadline for hvornår vinduet skal være færdigt."
+        },
+        "config_entry_id": {
+          "name": "Integrationsinstans",
+          "description": "Valgfrit entry-ID hvis der findes flere Danish Energy Prices-instanser."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "low_threshold": {
+        "name": "Lav pristærskel"
+      },
+      "medium_threshold": {
+        "name": "Mellem pristærskel"
+      },
+      "high_threshold": {
+        "name": "Høj pristærskel"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Aktuel pris"
+      },
+      "price_level": {
+        "name": "Prisniveau",
+        "state": {
+          "low": "Lav",
+          "medium": "Mellem",
+          "high": "Høj",
+          "extreme": "Ekstrem"
+        }
+      },
+      "today_lowest": {
+        "name": "Laveste i dag"
+      },
+      "today_highest": {
+        "name": "Højeste i dag"
+      },
+      "remaining_today_lowest": {
+        "name": "Laveste resten af i dag"
+      },
+      "tomorrow_lowest": {
+        "name": "Laveste i morgen"
+      },
+      "tomorrow_highest": {
+        "name": "Højeste i morgen"
+      },
+      "cheapest_window": {
+        "name": "Billigste vindue"
+      }
+    },
+    "binary_sensor": {
+      "in_cheapest_window": {
+        "name": "I billigste vindue"
+      }
+    }
+  }
+}
