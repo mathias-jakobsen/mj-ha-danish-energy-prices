@@ -66,7 +66,15 @@ Each entry creates the following entities grouped under one service device:
 
 ### `danish_energy_prices.get_cheapest_window`
 
-Calculate the cheapest continuous upcoming window for any duration and optional deadline (for example, charging an EV before 07:00):
+Calculate the cheapest continuous upcoming electricity price window for any duration and optional deadline (for example, charging an EV before 07:00). Requires `response_variable`.
+
+| Parameter | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `duration_hours` | Yes | `2.0` | Required continuous duration in hours (`0.25`–`24.0`, step `0.25`). |
+| `not_after` | No | — | Optional ISO datetime deadline by which the window must finish (for example `"2026-12-14T07:00:00+01:00"`). |
+| `config_entry_id` | No | First entry | Optional integration entry ID when multiple Danish Energy Prices entries are configured. |
+
+**Response data**: Returns `found`, `start`, `end`, `time_window`, `average_price`, `min_price`, `max_price`, `duration_hours`, `slot_count`, and `is_active_now`.
 
 ```yaml
 action: danish_energy_prices.get_cheapest_window
