@@ -61,7 +61,7 @@ from .const import (
 
 PRICE_AREA_SELECTOR = SelectSelector(
     SelectSelectorConfig(
-        options=PRICE_AREAS,
+        options=[area.lower() for area in PRICE_AREAS],
         mode=SelectSelectorMode.DROPDOWN,
         translation_key="price_area",
     )
@@ -134,7 +134,7 @@ class DanishEnergyPricesConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            price_area = str(user_input[CONF_PRICE_AREA])
+            price_area = str(user_input[CONF_PRICE_AREA]).upper()
             charge_owner = str(user_input[CONF_CHARGE_OWNER])
             title = (user_input.get(CONF_NAME) or "").strip() or DEFAULT_NAME
 
@@ -193,7 +193,7 @@ class DanishEnergyPricesConfigFlow(ConfigFlow, domain=DOMAIN):
                     TextSelectorConfig()
                 ),
                 vol.Required(
-                    CONF_PRICE_AREA, default=DEFAULT_PRICE_AREA
+                    CONF_PRICE_AREA, default=DEFAULT_PRICE_AREA.lower()
                 ): PRICE_AREA_SELECTOR,
                 vol.Required(
                     CONF_CHARGE_OWNER, default=DEFAULT_CHARGE_OWNER
@@ -229,7 +229,7 @@ class DanishEnergyPricesConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            price_area = str(user_input[CONF_PRICE_AREA])
+            price_area = str(user_input[CONF_PRICE_AREA]).upper()
             charge_owner = str(user_input[CONF_CHARGE_OWNER])
             new_title = (
                 (user_input.get(CONF_NAME) or "").strip() or reconfigure_entry.title
@@ -255,9 +255,11 @@ class DanishEnergyPricesConfigFlow(ConfigFlow, domain=DOMAIN):
                 ): TextSelector(TextSelectorConfig()),
                 vol.Required(
                     CONF_PRICE_AREA,
-                    default=reconfigure_entry.data.get(
-                        CONF_PRICE_AREA, DEFAULT_PRICE_AREA
-                    ),
+                    default=str(
+                        reconfigure_entry.data.get(
+                            CONF_PRICE_AREA, DEFAULT_PRICE_AREA
+                        )
+                    ).lower(),
                 ): PRICE_AREA_SELECTOR,
                 vol.Required(
                     CONF_CHARGE_OWNER,

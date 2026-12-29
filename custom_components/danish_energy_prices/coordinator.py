@@ -139,7 +139,7 @@ class DanishEnergyPricesCoordinator(DataUpdateCoordinator[EnergyPricesSnapshot])
     @property
     def price_area(self) -> str:
         """Return configured price area ('DK1' or 'DK2')."""
-        return str(self._get_setting(CONF_PRICE_AREA, DEFAULT_PRICE_AREA))
+        return str(self._get_setting(CONF_PRICE_AREA, DEFAULT_PRICE_AREA)).upper()
 
     @property
     def charge_owner(self) -> str:

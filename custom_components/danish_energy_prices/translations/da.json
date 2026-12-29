@@ -76,8 +76,8 @@
   "selector": {
     "price_area": {
       "options": {
-        "DK1": "DK1 (Vest for Storebælt)",
-        "DK2": "DK2 (Øst for Storebælt)"
+        "dk1": "DK1 (Vest for Storebælt)",
+        "dk2": "DK2 (Øst for Storebælt)"
       }
     },
     "charge_owner": {

@@ -1,6 +1,9 @@
 {
   "domain": "danish_energy_prices",
   "name": "Danish Energy Prices",
+  "categories": [
+    "energy.energy_prices"
+  ],
   "codeowners": [
     "@mathias-jakobsen"
   ],

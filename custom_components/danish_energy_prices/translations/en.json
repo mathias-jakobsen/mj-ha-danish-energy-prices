@@ -76,8 +76,8 @@
   "selector": {
     "price_area": {
       "options": {
-        "DK1": "DK1 (West of the Great Belt)",
-        "DK2": "DK2 (East of the Great Belt)"
+        "dk1": "DK1 (West of the Great Belt)",
+        "dk2": "DK2 (East of the Great Belt)"
       }
     },
     "charge_owner": {
