@@ -2,6 +2,15 @@
 
 All notable changes to Danish Energy Prices are documented in this file.
 
+## [v1.3.0] - 2026-12-29
+
+### Improved
+- **Live threshold persistence:** Persisted low, medium, and high price thresholds directly in config entry options without reloading the integration, including automatic one-time migration from existing restored states and full preservation across Options Flow saves.
+- **Home Assistant Platinum quality and validation:** Added offline unit test coverage across threshold persistence, legacy migration, price level classification, cheapest window lookup, and Options Flow validation, added official Home Assistant integration categories (`energy.energy_prices`), and standardized GitHub and action documentation.
+
+### Fixed
+- **Hassfest translation compliance:** Normalized price area selector translation keys (`dk1`/`dk2`) while keeping stored config entries (`DK1`/`DK2`), Energinet API requests, and entity attributes 100 % backwards-compatible.
+
 ## [v1.3.0-beta01] - 2026-12-29
 
 ### Improved
