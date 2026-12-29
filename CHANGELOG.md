@@ -2,6 +2,12 @@
 
 All notable changes to Danish Energy Prices are documented in this file.
 
+## [v1.3.0-beta01] - 2026-12-29
+
+### Improved
+- **Live threshold persistence:** Persisted `low_threshold`, `medium_threshold`, and `high_threshold` directly in config entry options without reloading the integration (including automatic one-time migration from existing `RestoreNumber` states and full preservation across Options Flow saves).
+- **Platinum unit test suite:** Added offline unit tests covering threshold persistence, legacy migration, price level classification, cheapest window lookup, and Options Flow validation, closing all remaining Platinum `quality_scale.yaml` rules.
+
 ## [v1.2.0] - 2026-12-20
 
 ### Added

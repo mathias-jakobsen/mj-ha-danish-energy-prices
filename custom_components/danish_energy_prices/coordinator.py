@@ -38,6 +38,9 @@ from .const import (
     CONF_PRICE_AREA,
     CONF_RESOLUTION_MINUTES,
     CONF_SUPPLIER_SURCHARGE,
+    CONF_THRESHOLD_HIGH,
+    CONF_THRESHOLD_LOW,
+    CONF_THRESHOLD_MEDIUM,
     DEFAULT_CHARGE_OWNER,
     DEFAULT_CHEAPEST_WINDOW_HOURS,
     DEFAULT_COORDINATOR_CHECK_MINUTES,
@@ -102,10 +105,17 @@ class DanishEnergyPricesCoordinator(DataUpdateCoordinator[EnergyPricesSnapshot])
             hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
         )
 
-        # Thresholds updated by RestoreNumber entities (persisted across restarts)
-        self.threshold_low: float = DEFAULT_THRESHOLD_LOW
-        self.threshold_medium: float = DEFAULT_THRESHOLD_MEDIUM
-        self.threshold_high: float = DEFAULT_THRESHOLD_HIGH
+        # Thresholds persisted live in entry.options (with one-time RestoreNumber migration)
+        self.threshold_low: float = float(
+            self._get_setting(CONF_THRESHOLD_LOW, DEFAULT_THRESHOLD_LOW)
+        )
+        self.threshold_medium: float = float(
+            self._get_setting(CONF_THRESHOLD_MEDIUM, DEFAULT_THRESHOLD_MEDIUM)
+        )
+        self.threshold_high: float = float(
+            self._get_setting(CONF_THRESHOLD_HIGH, DEFAULT_THRESHOLD_HIGH)
+        )
+        self.is_internal_option_update: bool = False
 
         # Cached upstream datasets tracked independently to avoid redundant API calls
         self._raw_spot_slots: list[tuple[datetime, float]] = []
@@ -391,6 +401,28 @@ class DanishEnergyPricesCoordinator(DataUpdateCoordinator[EnergyPricesSnapshot])
         if trigger_update and self._raw_spot_slots:
             now_local = dt_util.utcnow().astimezone(COPENHAGEN_TZ)
             self.async_set_updated_data(self._build_snapshot(now_local))
+
+    def async_persist_threshold(
+        self, threshold_key: str, value: float, *, trigger_update: bool = True
+    ) -> None:
+        """Persist a threshold live into entry.options without reloading the entry."""
+        option_key_map = {
+            "low": CONF_THRESHOLD_LOW,
+            "medium": CONF_THRESHOLD_MEDIUM,
+            "high": CONF_THRESHOLD_HIGH,
+        }
+        option_key = option_key_map.get(threshold_key)
+        if option_key is not None:
+            updated_options = dict(self.entry.options)
+            updated_options[option_key] = value
+            self.is_internal_option_update = True
+            try:
+                self.hass.config_entries.async_update_entry(
+                    self.entry, options=updated_options
+                )
+            finally:
+                self.is_internal_option_update = False
+        self.async_set_threshold(threshold_key, value, trigger_update=trigger_update)
 
     def _has_tomorrow_slots(self, today_local: date) -> bool:
         """Return True if cached raw spot slots include tomorrow's prices."""

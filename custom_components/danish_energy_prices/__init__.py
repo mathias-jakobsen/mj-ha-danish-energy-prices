@@ -166,5 +166,8 @@ async def async_remove_entry(
 async def _async_options_update_listener(
     hass: HomeAssistant, entry: DanishEnergyPricesConfigEntry
 ) -> None:
-    """Reload the entry when options change."""
+    """Reload the entry when structural options change (skip live threshold updates)."""
+    coordinator = getattr(entry, "runtime_data", None)
+    if coordinator is not None and getattr(coordinator, "is_internal_option_update", False):
+        return
     await hass.config_entries.async_reload(entry.entry_id)

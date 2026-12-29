@@ -293,9 +293,9 @@ class DanishEnergyPricesOptionsFlow(OptionsFlow):
             if low_ratio >= high_ratio:
                 errors["base"] = "invalid_ratios"
             else:
-                return self.async_create_entry(
-                    title="",
-                    data={
+                preserved_options = dict(self.config_entry.options)
+                preserved_options.update(
+                    {
                         CONF_INCLUDE_TARIFFS: bool(user_input[CONF_INCLUDE_TARIFFS]),
                         CONF_INCLUDE_SYSTEM_TARIFFS: bool(
                             user_input[CONF_INCLUDE_SYSTEM_TARIFFS]
@@ -313,7 +313,11 @@ class DanishEnergyPricesOptionsFlow(OptionsFlow):
                         CONF_DECIMALS: int(user_input[CONF_DECIMALS]),
                         CONF_LOW_RATIO: low_ratio,
                         CONF_HIGH_RATIO: high_ratio,
-                    },
+                    }
+                )
+                return self.async_create_entry(
+                    title="",
+                    data=preserved_options,
                 )
 
         def _current(key: str, default: Any) -> Any:

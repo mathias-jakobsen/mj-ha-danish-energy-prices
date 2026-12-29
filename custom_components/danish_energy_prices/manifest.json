@@ -1,7 +1,9 @@
 {
   "domain": "danish_energy_prices",
   "name": "Danish Energy Prices",
-  "codeowners": ["@mathias-jakobsen"],
+  "codeowners": [
+    "@mathias-jakobsen"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/mathias-jakobsen/mj-ha-danish-energy-prices",
   "integration_type": "service",
@@ -9,5 +11,5 @@
   "issue_tracker": "https://github.com/mathias-jakobsen/mj-ha-danish-energy-prices/issues",
   "quality_scale": "platinum",
   "requirements": [],
-  "version": "1.2.0"
+  "version": "1.3.0-beta01"
 }

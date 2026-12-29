@@ -26,6 +26,9 @@ CONF_DECIMALS = "decimals"
 CONF_LOW_RATIO = "low_ratio"
 CONF_HIGH_RATIO = "high_ratio"
 CONF_CHEAPEST_WINDOW_HOURS = "cheapest_window_hours"
+CONF_THRESHOLD_LOW = "low_threshold"
+CONF_THRESHOLD_MEDIUM = "medium_threshold"
+CONF_THRESHOLD_HIGH = "high_threshold"
 
 # Price area options
 PRICE_AREA_DK1 = "DK1"
